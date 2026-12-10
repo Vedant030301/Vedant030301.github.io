@@ -458,7 +458,7 @@ footer span:last-child{color:var(--or)}
 <script>
 {
 const P=[
-{id:'p01',tag:'Industry · GO3D Innovation',short:'Large-format FDM printers',title:'Industrial large-format FDM printers: build, calibration and commissioning',cover:'bx_product',coverFit:1,pair:['bx_product','GO3D BX1200 product view','bx1200','The BX1200 on site after installation'],
+{id:'p01',tag:'Industry · GO3D Innovation',short:'Large-format FDM printers',title:'Industrial large-format FDM printers: build, calibration and commissioning',cover:'BX-1200-new.png',coverFit:1,pair:['BX-1200-new.png','GO3D BX1200 product view','bx1200','The BX1200 on site after installation'],
  card:'Built and commissioned custom printers up to 1200 mm, then installed them at client sites.',
  lede:'Built, calibrated and commissioned custom FDM printers up to 1200 mm build volume, then carried them through customer installation, operator training and support.',
  meta:[['Role','Production Support Engineer; Mechanical Engineering Intern before that'],['When','Nov 2023 – Dec 2024 · Gandhinagar, India'],['Tools','SolidWorks, Cura, GD&T, Lean, quality inspection']],
@@ -529,7 +529,7 @@ const P=[
  gal:[['plot2','Plotter electronics on scrap wood'],['cou1','Transient velocity and temperature profiles',1],['cou2','Velocity distribution',1],['cou3','Temperature distribution',1]]}
 ];
 const $=s=>document.querySelector(s);
-const img=(k,alt,fit,pos)=>`<img src="${k}.jpg" alt="${alt}" loading="lazy"${pos?` style="object-position:${pos}"`:''}>`;
+const img=(k,alt,fit,pos)=>`<img src="${k.includes('.')?k:k+'.jpg'}" alt="${alt}" loading="lazy"${pos?` style="object-position:${pos}"`:''}>`;
 $('#cards').innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><div class="im${p.coverFit?' fit':''}">${img(p.cover,p.short,0,p.coverPos)}</div><span class="tg">${p.tag}</span><h3>${p.short}</h3><p>${p.card}</p><span class="go">Open project →</span></a>`).join('');
 const proj=i=>{const p=P[i],pr=P[(i+P.length-1)%P.length],nx=P[(i+1)%P.length];
  return `<a class="back" href="#work">← All work</a>
