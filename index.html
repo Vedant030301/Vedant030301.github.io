@@ -301,7 +301,7 @@ p{margin:0}
     <div class="cg">
       <div class="cimg">
         <button type="button" class="doc" id="docbtn" aria-haspopup="dialog">
-          <span class="dthumb"><img src="img/certificate.jpg" alt="First page of the IACE certificate"></span>
+          <span class="dthumb"><img src="certificate.jpg" alt="First page of the IACE certificate"></span>
           <span class="dinfo"><span class="pdf">PDF</span><span class="dname"><b>Certificate_Course.pdf</b><small>Certificate and transcript · 3 pages</small></span><span class="dgo">Open</span></span>
         </button>
       </div>
@@ -330,9 +330,9 @@ p{margin:0}
 <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pvt">
   <div class="pvbar"><span class="pdf">PDF</span><span class="pvt" id="pvt">Certificate_Course.pdf</span><span class="pvn" id="pvn">Page 1 of 3</span><button type="button" class="pvx" id="pvx" aria-label="Close document">×</button></div>
   <div class="pvs" id="pvs">
-    <img src="img/certificate.jpg" alt="Page 1: certificate of completion, Advance Certification Programme, International Automobile Centre of Excellence">
-    <img src="img/transcript1.jpg" alt="Page 2: transcript with programme details and course curriculum" loading="lazy">
-    <img src="img/transcript2.jpg" alt="Page 3: transcript with requirements and grading" loading="lazy">
+    <img src="certificate.jpg" alt="Page 1: certificate of completion, Advance Certification Programme, International Automobile Centre of Excellence">
+    <img src="transcript1.jpg" alt="Page 2: transcript with programme details and course curriculum" loading="lazy">
+    <img src="transcript2.jpg" alt="Page 3: transcript with requirements and grading" loading="lazy">
   </div>
 </div>
 
@@ -397,7 +397,7 @@ p{margin:0}
         </ul>
         <div class="copy"><button type="button" id="cp">Copy email address</button><span class="muted" id="cpm" aria-live="polite"></span></div>
       </div>
-      <figure style="margin:0"><div class="heroimg" style="aspect-ratio:4/3"><img src="img/cover_lattice.jpg" alt="DMLS 316L lattice specimen under compression in a testing machine" loading="lazy"></div><figcaption class="cap">DMLS 316L lattice under compression, from project P03.</figcaption></figure>
+      <figure style="margin:0"><div class="heroimg" style="aspect-ratio:4/3"><img src="cover_lattice.jpg" alt="DMLS 316L lattice specimen under compression in a testing machine" loading="lazy"></div><figcaption class="cap">DMLS 316L lattice under compression, from project P03.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -520,7 +520,7 @@ const P=[
  gal:[['plot2','Plotter electronics on scrap wood'],['cou1','Transient velocity and temperature profiles',1],['cou2','Velocity distribution',1],['cou3','Temperature distribution',1]]}
 ];
 const $=s=>document.querySelector(s);
-const img=(k,alt,fit,pos)=>`<img src="img/${k}.jpg" alt="${alt}" loading="lazy"${pos?` style="object-position:${pos}"`:''}>`;
+const img=(k,alt,fit,pos)=>`<img src="${k}.jpg" alt="${alt}" loading="lazy"${pos?` style="object-position:${pos}"`:''}>`;
 $('#cards').innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><div class="im">${img(p.cover,p.short,0,p.coverPos)}</div><span class="tg">${p.tag}</span><h3>${p.short}</h3><p>${p.card}</p><span class="go">Open project →</span></a>`).join('');
 const proj=i=>{const p=P[i],pr=P[(i+P.length-1)%P.length],nx=P[(i+1)%P.length];
  return `<a class="back" href="#work">← All work</a>
