@@ -149,7 +149,7 @@ p{margin:0}
 .card{display:flex;flex-direction:column;text-decoration:none;border-radius:6px}
 .card .im{aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:var(--pan)}
 .card .im img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.card .im.fit{background:#ecebe8}.card .im.fit img{object-fit:contain}
+.card .im.fit{background:#fff}.card .im.fit img{object-fit:contain;padding:8px}
 .card:hover .im img{transform:scale(1.03)}
 .card:focus-visible{outline:2px solid var(--or);outline-offset:4px}
 .card .tg{font-size:14px;color:var(--or);font-weight:600;margin-top:14px}
@@ -179,6 +179,13 @@ p{margin:0}
 .pimg img{width:100%;height:100%;object-fit:cover}
 .pimg.fit .im img{object-fit:contain;background:#fff}
 .pimg.fit .im{background:#ecebe8}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:40px}
+.pair figure{margin:0}
+.pair .im{aspect-ratio:5/6;border-radius:6px;overflow:hidden;background:var(--pan)}
+.pair .im img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.pair .im.w{background:#fff}.pair .im.w img{object-fit:contain;padding:16px}
+.pair figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+@media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr)}}
 .sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:32px 0;border-bottom:1px solid var(--rule)}
 .sec>h3{font-size:16px;font-weight:700;color:var(--mut);font-stretch:100%;letter-spacing:0}
 .sec ul{margin:0;padding-left:1.1em}
@@ -451,7 +458,7 @@ footer span:last-child{color:var(--or)}
 <script>
 {
 const P=[
-{id:'p01',tag:'Industry · GO3D Innovation',short:'Large-format FDM printers',title:'Industrial large-format FDM printers: build, calibration and commissioning',cover:'bx1200',coverPos:'50% 40%',coverFit:1,
+{id:'p01',tag:'Industry · GO3D Innovation',short:'Large-format FDM printers',title:'Industrial large-format FDM printers: build, calibration and commissioning',cover:'bx_product',coverFit:1,pair:['bx_product','GO3D BX1200 product view','bx1200','The BX1200 on site after installation'],
  card:'Built and commissioned custom printers up to 1200 mm, then installed them at client sites.',
  lede:'Built, calibrated and commissioned custom FDM printers up to 1200 mm build volume, then carried them through customer installation, operator training and support.',
  meta:[['Role','Production Support Engineer; Mechanical Engineering Intern before that'],['When','Nov 2023 – Dec 2024 · Gandhinagar, India'],['Tools','SolidWorks, Cura, GD&T, Lean, quality inspection']],
@@ -528,7 +535,7 @@ const proj=i=>{const p=P[i],pr=P[(i+P.length-1)%P.length],nx=P[(i+1)%P.length];
  return `<a class="back" href="#work">← All work</a>
  <div class="eyebrow" style="margin-top:16px">${p.tag}</div><h1>${p.title}</h1><p class="lede">${p.lede}</p>
  <div class="meta">${p.meta.map(m=>`<div><small>${m[0]}</small>${m[1]}</div>`).join('')}</div>
- <figure class="pimg${p.coverFit?' fit':''}"><div class="im">${img(p.cover,p.short,0,p.coverPos)}</div></figure>
+ ${p.pair?`<div class="pair"><figure><div class="im w">${img(p.pair[0],p.pair[1])}</div><figcaption>${p.pair[1]}</figcaption></figure><figure><div class="im">${img(p.pair[2],p.pair[3])}</div><figcaption>${p.pair[3]}</figcaption></figure></div>`:`<figure class="pimg${p.coverFit?' fit':''}"><div class="im">${img(p.cover,p.short,0,p.coverPos)}</div></figure>`}
  ${p.secs.map(s=>`<div class="sec"><h3>${s[0]}</h3><div>${s[1]}</div></div>`).join('')}
  ${p.res.length?`<div class="sec"><h3>Results</h3><div class="res">${p.res.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div></div>`:''}
  <div class="sec"><h3>Takeaway</h3><p class="take">${p.take}</p></div>
