@@ -69,9 +69,9 @@ p{margin:0}
 <style>
 .intro{min-height:calc(100svh - 69px);display:flex;align-items:center;padding:48px 0}
 .intro .wrap{width:100%}
-.intro h1{font-size:clamp(56px,13vw,168px);font-stretch:125%;letter-spacing:-.045em;line-height:.88}
+.intro h1{font-size:clamp(46px,10vw,128px);font-stretch:125%;letter-spacing:-.045em;line-height:.88}
 .intro .dimln{display:flex;align-items:center;gap:16px;margin:34px 0 0;max-width:min(100%,980px);color:var(--mut)}
-.intro .prof{font-size:clamp(20px,2.6vw,30px);font-weight:600;font-stretch:110%;color:var(--or);white-space:nowrap}
+.intro .prof{font-size:clamp(18px,2.2vw,25px);font-weight:600;font-stretch:110%;color:var(--or);white-space:nowrap}
 .trk{flex:1;position:relative;height:34px;margin-right:8px}
 .trk .ln{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;transform-origin:left}
 .trk .hot{background:var(--or);animation:draw 2.6s cubic-bezier(.4,0,.3,1) .3s both}
@@ -149,6 +149,7 @@ p{margin:0}
 .card{display:flex;flex-direction:column;text-decoration:none;border-radius:6px}
 .card .im{aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:var(--pan)}
 .card .im img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card .im.fit{background:#ecebe8}.card .im.fit img{object-fit:contain}
 .card:hover .im img{transform:scale(1.03)}
 .card:focus-visible{outline:2px solid var(--or);outline-offset:4px}
 .card .tg{font-size:14px;color:var(--or);font-weight:600;margin-top:14px}
@@ -177,6 +178,7 @@ p{margin:0}
 .pimg .im{border-radius:6px;overflow:hidden;background:var(--pan);aspect-ratio:16/9}
 .pimg img{width:100%;height:100%;object-fit:cover}
 .pimg.fit .im img{object-fit:contain;background:#fff}
+.pimg.fit .im{background:#ecebe8}
 .sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:32px 0;border-bottom:1px solid var(--rule)}
 .sec>h3{font-size:16px;font-weight:700;color:var(--mut);font-stretch:100%;letter-spacing:0}
 .sec ul{margin:0;padding-left:1.1em}
@@ -449,7 +451,7 @@ footer span:last-child{color:var(--or)}
 <script>
 {
 const P=[
-{id:'p01',tag:'Industry · GO3D Innovation',short:'Large-format FDM printers',title:'Industrial large-format FDM printers: build, calibration and commissioning',cover:'bx1200',coverPos:'50% 40%',
+{id:'p01',tag:'Industry · GO3D Innovation',short:'Large-format FDM printers',title:'Industrial large-format FDM printers: build, calibration and commissioning',cover:'bx1200',coverPos:'50% 40%',coverFit:1,
  card:'Built and commissioned custom printers up to 1200 mm, then installed them at client sites.',
  lede:'Built, calibrated and commissioned custom FDM printers up to 1200 mm build volume, then carried them through customer installation, operator training and support.',
  meta:[['Role','Production Support Engineer; Mechanical Engineering Intern before that'],['When','Nov 2023 – Dec 2024 · Gandhinagar, India'],['Tools','SolidWorks, Cura, GD&T, Lean, quality inspection']],
@@ -521,7 +523,7 @@ const P=[
 ];
 const $=s=>document.querySelector(s);
 const img=(k,alt,fit,pos)=>`<img src="${k}.jpg" alt="${alt}" loading="lazy"${pos?` style="object-position:${pos}"`:''}>`;
-$('#cards').innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><div class="im">${img(p.cover,p.short,0,p.coverPos)}</div><span class="tg">${p.tag}</span><h3>${p.short}</h3><p>${p.card}</p><span class="go">Open project →</span></a>`).join('');
+$('#cards').innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><div class="im${p.coverFit?' fit':''}">${img(p.cover,p.short,0,p.coverPos)}</div><span class="tg">${p.tag}</span><h3>${p.short}</h3><p>${p.card}</p><span class="go">Open project →</span></a>`).join('');
 const proj=i=>{const p=P[i],pr=P[(i+P.length-1)%P.length],nx=P[(i+1)%P.length];
  return `<a class="back" href="#work">← All work</a>
  <div class="eyebrow" style="margin-top:16px">${p.tag}</div><h1>${p.title}</h1><p class="lede">${p.lede}</p>
